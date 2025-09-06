@@ -2,15 +2,17 @@ import Profile from "./Profile";
 import Interests from "./Interests";
 import Settings from "./Settings";
 import { useState } from "react";
+import useSystemTheme from "../hooks/useSystemTheme";
 
 const TabForm = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const systemTheme = useSystemTheme();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     age: "",
     interests: [],
-    theme: "",
+    theme: systemTheme,
   });
 
   console.log("formdata", formData);
