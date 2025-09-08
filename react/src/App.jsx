@@ -6,7 +6,7 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<TabFormPage />} />
+        <Route path="/tab-form" element={<TabFormPage />} />
       </Routes>
     </>
   );
