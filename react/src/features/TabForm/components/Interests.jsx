@@ -1,4 +1,4 @@
-const Interests = ({ data, setFormData }) => {
+const Interests = ({ data, setFormData, errors }) => {
   const { interests } = data;
   const options = ["coding", "javascript", "music"];
 
@@ -14,6 +14,8 @@ const Interests = ({ data, setFormData }) => {
       };
     });
   };
+
+  console.log(errors)
 
   return (
     <form className="p-5">
@@ -31,6 +33,7 @@ const Interests = ({ data, setFormData }) => {
           </label>
         </div>
       ))}
+      {errors.interests && <span className="text-red-500">{errors.interests}</span>}
     </form>
   );
 };

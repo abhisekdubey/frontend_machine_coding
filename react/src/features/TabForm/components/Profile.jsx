@@ -1,6 +1,6 @@
 import React from "react";
 
-const Profile = ({ data, setFormData }) => {
+const Profile = ({ data, setFormData, errors }) => {
   const { name, email, age } = data;
 
   const onChangeHandler = (e) => {
@@ -25,6 +25,7 @@ const Profile = ({ data, setFormData }) => {
           onChange={onChangeHandler}
           name="name"
         />
+        {errors.name && <span className="text-red-500">{errors.name}</span>}
       </div>
       <div className="my-2.5 p-2.5 outline-1">
         <label htmlFor="email">Email : </label>
@@ -37,6 +38,7 @@ const Profile = ({ data, setFormData }) => {
           onChange={onChangeHandler}
           name="email"
         />
+        {errors.email && <span className="text-red-500">{errors.email}</span>}
       </div>
       <div className="my-2.5 p-2.5 outline-1">
         <label htmlFor="age">Age : </label>
@@ -49,6 +51,7 @@ const Profile = ({ data, setFormData }) => {
           onChange={onChangeHandler}
           name="age"
         />
+        {errors.age && <span className="text-red-500">{errors.age}</span>}
       </div>
     </form>
   );
