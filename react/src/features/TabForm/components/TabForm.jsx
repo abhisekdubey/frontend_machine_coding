@@ -52,8 +52,39 @@ const TabForm = () => {
           </div>
         ))}
       </header>
-      <main className="mt-5 border flex">
-        <ActiveComponent data={formData} setFormData={setFormData} />
+      <main className="mt-5">
+        <div className="border flex">
+          <ActiveComponent data={formData} setFormData={setFormData} />
+        </div>
+        <div className="flex justify-between items-center">
+          {activeTab > 0 && (
+            <div className="flex mt-5">
+              <button
+                onClick={() => setActiveTab(activeTab - 1)}
+                className="outline-1 px-2.5 py-1.5 rounded-3xl"
+              >
+                Prev
+              </button>
+            </div>
+          )}
+          {activeTab < tabs.length - 1 && (
+            <div className="flex mt-5">
+              <button
+                onClick={() => setActiveTab(activeTab + 1)}
+                className="outline-1 px-2.5 py-1.5 rounded-3xl"
+              >
+                Next
+              </button>
+            </div>
+          )}
+          {activeTab === tabs.length - 1 && (
+            <div className="flex mt-5">
+              <button className="outline-1 px-2.5 py-1.5 rounded-3xl">
+                Submit
+              </button>
+            </div>
+          )}
+        </div>
       </main>
     </>
   );
